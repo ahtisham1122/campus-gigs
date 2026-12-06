@@ -1,0 +1,11 @@
+/* Tailwind CSS v4: this single import loads all of Tailwind */
+@import "tailwindcss";
+
+/* Small global defaults */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
