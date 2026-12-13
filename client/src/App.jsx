@@ -1,12 +1,12 @@
-// App.jsx – defines every page (route) in the app.
-// All routes are nested inside <Layout /> so they share the Navbar and Footer.
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import BrowseGigs from "./pages/BrowseGigs";
 import GigDetail from "./pages/GigDetail";
+import GigForm from "./pages/GigForm";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
@@ -20,9 +20,12 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/gigs" element={<BrowseGigs />} />
         <Route path="/gigs/:id" element={<GigDetail />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/profile/:id" element={<Profile />} />
-        {/* "*" matches any URL not listed above */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/gigs/new" element={<GigForm />} />
+          <Route path="/gigs/:id/edit" element={<GigForm />} />
+          <Route path="/profile/:id" element={<Profile />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

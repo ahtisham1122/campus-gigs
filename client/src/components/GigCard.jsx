@@ -3,7 +3,7 @@
 import { Link } from "react-router-dom";
 import StatusBadge from "./StatusBadge";
 import SkillTag from "./SkillTag";
-import { formatDate, formatBudget } from "../data/dummyData";
+import { formatDate, formatCurrency } from "../utils/format";
 
 export default function GigCard({ gig }) {
   return (
@@ -24,14 +24,14 @@ export default function GigCard({ gig }) {
 
       {/* Skill tags */}
       <div className="mb-4 flex flex-wrap gap-1.5">
-        {gig.skills.map((skill) => (
-          <SkillTag key={skill} skill={skill} />
+        {gig.skills.map((skill, index) => (
+          <SkillTag key={`${skill}-${index}`} skill={skill} />
         ))}
       </div>
 
       {/* Budget + deadline pinned to the bottom of the card */}
       <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-sm">
-        <span className="text-lg font-bold text-slate-900">{formatBudget(gig.budget)}</span>
+        <span className="text-lg font-bold text-slate-900">{formatCurrency(gig.budget)}</span>
         <span className="text-slate-500">Due {formatDate(gig.deadline)}</span>
       </div>
     </Link>

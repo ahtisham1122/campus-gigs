@@ -1,36 +1,50 @@
-// server.js
-// Entry point of the backend: creates the Express app and starts listening.
-require("dotenv").config({ quiet: true }); // Load variables from .env into process.env
+require("dotenv").config({ quiet: true });
 
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
 const connectDB = require("./config/db");
+const User = require("./models/User");
+const Gig = require("./models/Gig");
+const Proposal = require("./models/Proposal");
+const errorMiddleware = require("./middleware/errorMiddleware");
 
 const app = express();
+app.use(cors());
+app.use(express.json());
 
-// ---------- Middleware ----------
-app.use(cors()); // Allow the React app (different port) to call this API
-app.use(express.json()); // Parse JSON request bodies into req.body
-
-// ---------- Routes ----------
-// Health check: a quick way to confirm the API is running
 app.get("/api/health", (req, res) => {
-  res.status(200).json({ status: "ok" });
+  res.json({ status: "ok" });
 });
 
-// Module 2 will add: app.use("/api/auth", require("./routes/authRoutes")); etc.
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api/gigs", require("./routes/gigRoutes"));
+app.use("/api/proposals", require("./routes/proposalRoutes"));
+app.use((req, res) => res.status(404).json({ message: "Route not found." }));
+app.use(errorMiddleware);
 
-// 404 for unknown API routes
-app.use((req, res) => {
-  res.status(404).json({ message: `Route not found: ${req.originalUrl}` });
-});
+async function start() {
+  if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is required.");
+  await connectDB();
+  // Wait for unique indexes before accepting registrations or bids.
+  await Promise.all([User.init(), Gig.init(), Proposal.init()]);
 
-// ---------- Start ----------
-const PORT = process.env.PORT || 5000;
-
-// Connect to the database first, then start the server
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
+  const port = Number(process.env.PORT || 5001);
+  const server = app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
+  server.on("error", (error) => {
+    console.error("Could not start the HTTP server:", error.code);
+    process.exit(1);
   });
-});
+}
+
+if (require.main === module) {
+  start().catch(async (error) => {
+    const missingConfig = !process.env.JWT_SECRET || !process.env.MONGO_URI;
+    console.error(missingConfig ? "Set JWT_SECRET and MONGO_URI in server/.env." : `Backend startup failed (${error.name}).`);
+    await mongoose.disconnect();
+    process.exitCode = 1;
+  });
+}
+
+module.exports = app;

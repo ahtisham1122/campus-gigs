@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, "Email is required"],
       unique: true, // Creates a unique index – no two accounts with the same email
-      lowercase: true, // "Riya@Uni.edu" is saved as "riya@uni.edu"
+      lowercase: true, // "Ayesha@Example.test" is saved as "ayesha@example.test"
       trim: true,
       match: [/^\S+@\S+\.\S+$/, "Please enter a valid email"],
     },

@@ -24,13 +24,13 @@ export const dummyGigs = [
     _id: "1",
     title: "Design a poster for our Tech Fest",
     description:
-      "Our coding club is hosting a two-day tech fest and we need an eye-catching A3 poster. It should include the event name, dates, venue, sponsor logos and a QR code for registration. Modern, bold style preferred. Please share 2 concept drafts before the final version.",
+      "Our computing society is hosting a two-day tech fest in Mirpur. We need an A3 poster with the dates, venue, sponsor logos and a registration QR code. Please share two drafts before the final version.",
     category: "Design",
     budget: 800,
     deadline: "2026-12-20",
     skills: ["Figma", "Poster Design", "Typography"],
     status: "Open",
-    postedBy: { _id: "u1", name: "Riya Sharma", university: "Delhi University" },
+    postedBy: { _id: "u1", name: "Ayesha Khan", university: "MUST Mirpur" },
     proposalCount: 4,
   },
   {
@@ -43,7 +43,7 @@ export const dummyGigs = [
     deadline: "2026-12-15",
     skills: ["Calculus", "Mathematics"],
     status: "Open",
-    postedBy: { _id: "u2", name: "Arjun Mehta", university: "IIT Bombay" },
+    postedBy: { _id: "u2", name: "Zain Ahmed", university: "NUST" },
     proposalCount: 2,
   },
   {
@@ -56,33 +56,33 @@ export const dummyGigs = [
     deadline: "2026-12-12",
     skills: ["React", "JavaScript"],
     status: "In Progress",
-    postedBy: { _id: "u3", name: "Sneha Iyer", university: "VIT Vellore" },
+    postedBy: { _id: "u3", name: "Hamza Ali", university: "FAST-NUCES" },
     proposalCount: 6,
   },
   {
     _id: "4",
     title: "Logo for a student startup",
     description:
-      "We're launching a campus food-delivery startup and need a simple, memorable logo with a matching colour palette.",
+      "We're starting a lunch delivery service for students in Lahore and need a logo and colour palette for our menu and WhatsApp orders.",
     category: "Design",
     budget: 1200,
     deadline: "2026-12-28",
     skills: ["Illustrator", "Branding", "Logo Design"],
     status: "Open",
-    postedBy: { _id: "u4", name: "Kabir Singh", university: "BITS Pilani" },
+    postedBy: { _id: "u4", name: "Maryam Siddiqui", university: "LUMS" },
     proposalCount: 3,
   },
   {
     _id: "5",
     title: "Python script to clean survey data",
     description:
-      "I have a CSV of 2,000 survey responses for my research project. Need a Python script to remove duplicates, fix date formats and output summary stats.",
+      "I have 2,000 survey responses on student commutes in Islamabad and Rawalpindi. I need a Python script to remove duplicates, standardise dates and summarise the results.",
     category: "Coding",
     budget: 700,
     deadline: "2026-12-18",
     skills: ["Python", "Pandas", "Data Cleaning"],
     status: "Completed",
-    postedBy: { _id: "u5", name: "Ananya Rao", university: "Christ University" },
+    postedBy: { _id: "u5", name: "Hira Malik", university: "COMSATS" },
     proposalCount: 5,
   },
   {
@@ -95,17 +95,17 @@ export const dummyGigs = [
     deadline: "2026-12-10",
     skills: ["Proofreading", "English", "Writing"],
     status: "Open",
-    postedBy: { _id: "u6", name: "Dev Patel", university: "NIT Trichy" },
+    postedBy: { _id: "u6", name: "Bilal Shah", university: "UET Lahore" },
     proposalCount: 1,
   },
 ];
 
 export const dummyUser = {
   _id: "u1",
-  name: "Riya Sharma",
-  email: "riya@du.ac.in",
-  university: "Delhi University",
-  bio: "Final-year B.Des student who loves clean, bold visual design. I've designed posters and branding for 10+ college clubs and events. Also happy to help with Figma basics!",
+  name: "Ayesha Khan",
+  email: "ayesha.khan@example.test",
+  university: "MUST Mirpur",
+  bio: "I'm a final-year student in Mirpur. I design event posters for student societies and can help classmates get started with Figma.",
   skills: ["Figma", "Poster Design", "Branding", "Illustrator", "Canva", "UI Design"],
   avgRating: 4.7,
   ratingCount: 18,
@@ -125,9 +125,4 @@ export const myProposals = [
   { _id: "p3", gigId: "6", gigTitle: "Proofread my 15-page project report", bidAmount: 350, deliveryDays: 3, status: "Rejected" },
 ];
 
-// Small helper used by several pages to show dates nicely
-export const formatDate = (date) =>
-  new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-
-// Shows a number as Indian Rupees, e.g. 1200 -> "₹1,200"
-export const formatBudget = (amount) => `₹${amount.toLocaleString("en-IN")}`;
+export { formatDate, formatCurrency as formatBudget } from "../utils/format.js";
